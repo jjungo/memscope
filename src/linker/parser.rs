@@ -346,14 +346,13 @@ where
 {
     let (left, right) = if let Some(pos) = s.find('+') {
         (&s[..pos], &s[pos + 1..])
-    } else if let Some(pos) = s.rfind('-') {
+    } else {
         // Use rfind to handle negative numbers correctly
+        let pos = s.rfind('-')?;
         if pos == 0 {
             return None; // Just a negative number
         }
         (&s[..pos], &s[pos + 1..])
-    } else {
-        return None;
     };
 
     let left_val = parse_size(left.trim())?;

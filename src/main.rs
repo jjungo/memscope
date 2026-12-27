@@ -379,7 +379,7 @@ fn main() -> Result<()> {
 
         // Parse all symbols for export and sort by size (largest first)
         let mut symbols = parser.parse_all_symbols()?;
-        symbols.sort_by(|a, b| b.size.cmp(&a.size));
+        symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
 
         if let Some(output_path) = &args.output {
             // Export to file
@@ -451,7 +451,7 @@ fn display_top_symbols(parser: &ElfParser, n: usize, ram_size: Option<u64>) -> R
     let mut symbols = parser.parse_all_symbols()?;
 
     // Sort by size (largest first)
-    symbols.sort_by(|a, b| b.size.cmp(&a.size));
+    symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
 
     let mut total_size = 0u64;
 

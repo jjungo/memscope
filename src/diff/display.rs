@@ -28,21 +28,14 @@ fn display_header(diff: &MemoryDiff) {
     );
 
     if let Some(ref linker_diff) = diff.linker_diff {
-        if linker_diff.v1_script.is_some() && linker_diff.v2_script.is_some() {
-            println!(
-                "{}",
-                format!(
-                    "Linker Scripts: {} → {}",
-                    linker_diff.v1_script.as_ref().unwrap(),
-                    linker_diff.v2_script.as_ref().unwrap()
-                )
-                .dimmed()
-            );
-        } else if linker_diff.v1_script.is_some() {
-            println!(
-                "{}",
-                format!("Linker Script: {}", linker_diff.v1_script.as_ref().unwrap()).dimmed()
-            );
+        match (&linker_diff.v1_script, &linker_diff.v2_script) {
+            (Some(v1), Some(v2)) => {
+                println!("{}", format!("Linker Scripts: {} → {}", v1, v2).dimmed());
+            }
+            (Some(v1), None) => {
+                println!("{}", format!("Linker Script: {}", v1).dimmed());
+            }
+            _ => {}
         }
     }
 
@@ -439,7 +432,7 @@ fn display_section_symbol_changes(
     }
 
     // Sort by absolute delta (largest first)
-    all_changes.sort_by(|a, b| b.1.abs().cmp(&a.1.abs()));
+    all_changes.sort_by_key(|a| std::cmp::Reverse(a.1.abs()));
 
     // Display top changes (limit to 10 for readability)
     let display_count = all_changes.len().min(10);

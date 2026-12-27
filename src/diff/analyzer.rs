@@ -294,9 +294,9 @@ impl DiffAnalyzer {
         }
 
         // Sort by size (largest first)
-        new_symbols.sort_by(|a, b| b.size.cmp(&a.size));
-        removed_symbols.sort_by(|a, b| b.size.cmp(&a.size));
-        modified_symbols.sort_by(|a, b| b.delta.abs().cmp(&a.delta.abs()));
+        new_symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
+        removed_symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
+        modified_symbols.sort_by_key(|a| std::cmp::Reverse(a.delta.abs()));
 
         // Calculate total delta
         let new_total: i64 = new_symbols.iter().map(|s| s.size as i64).sum();

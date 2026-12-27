@@ -53,7 +53,7 @@ impl SymbolExplorer {
         });
 
         // Sort symbols by size (largest first)
-        all_symbols.sort_by(|a, b| b.size.cmp(&a.size));
+        all_symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
 
         // Build file -> symbols mapping
         let mut file_symbols: HashMap<String, Vec<usize>> = HashMap::new();
@@ -631,7 +631,7 @@ impl SymbolExplorer {
                     .iter()
                     .map(|&idx| &self.all_symbols[idx])
                     .collect();
-                file_symbols.sort_by(|a, b| b.size.cmp(&a.size));
+                file_symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
 
                 for sym in file_symbols.iter().take(10) {
                     lines.push(Line::from(format!(
