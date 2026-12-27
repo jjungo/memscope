@@ -222,7 +222,7 @@ fn write_top_symbols(output: &mut String, symbols: &[Symbol]) {
 
     // Sort by size (largest first) and take top 10
     let mut sorted_symbols: Vec<_> = symbols.iter().collect();
-    sorted_symbols.sort_by(|a, b| b.size.cmp(&a.size));
+    sorted_symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
     let top_symbols: Vec<_> = sorted_symbols.iter().take(10).collect();
 
     for (i, symbol) in top_symbols.iter().enumerate() {

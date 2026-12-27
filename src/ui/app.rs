@@ -97,7 +97,7 @@ impl App {
             warn!("Warning: Failed to parse symbols: {}", e);
             Vec::new()
         });
-        all_symbols.sort_by(|a, b| b.size.cmp(&a.size));
+        all_symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
 
         // Build file -> symbols mapping
         let mut file_symbols: HashMap<String, Vec<usize>> = HashMap::new();
@@ -250,7 +250,7 @@ impl App {
             .into_iter()
             .map(|(prefix, (count, size))| (prefix, count, size))
             .collect();
-        namespaces.sort_by(|a, b| b.1.cmp(&a.1)); // Sort by count descending
+        namespaces.sort_by_key(|a| std::cmp::Reverse(a.1)); // Sort by count descending
 
         // Keep top 10 namespaces
         namespaces.truncate(10);
@@ -602,7 +602,7 @@ impl App {
                 };
 
                 let mut display_symbols: Vec<_> = section_symbols.to_vec();
-                display_symbols.sort_by(|a, b| b.size.cmp(&a.size));
+                display_symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
 
                 for (i, sym) in display_symbols.iter().take(max_symbols).enumerate() {
                     if sym.name == selected_symbol.name {
@@ -676,7 +676,7 @@ impl App {
                     };
 
                     let mut display_symbols: Vec<_> = section_symbols.to_vec();
-                    display_symbols.sort_by(|a, b| b.size.cmp(&a.size));
+                    display_symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
 
                     for (i, sym) in display_symbols.iter().take(max_symbols).enumerate() {
                         if sym.name == selected_symbol.name {
@@ -1521,7 +1521,7 @@ impl App {
                     .iter()
                     .map(|&idx| &self.all_symbols[idx])
                     .collect();
-                file_symbols.sort_by(|a, b| b.size.cmp(&a.size));
+                file_symbols.sort_by_key(|a| std::cmp::Reverse(a.size));
 
                 for sym in file_symbols.iter().take(10) {
                     lines.push(Line::from(format!(
@@ -1965,7 +1965,7 @@ impl App {
                 };
 
                 let mut display_symbols: Vec<_> = section_symbols.to_vec();
-                display_symbols.sort_by(|a, b| b.size.cmp(&a.size)); // Sort by size descending
+                display_symbols.sort_by_key(|a| std::cmp::Reverse(a.size)); // Sort by size descending
 
                 for sym in display_symbols.iter().take(max_symbols) {
                     let is_selected = selected_symbol_name == Some(sym.name.as_str());
@@ -2096,7 +2096,7 @@ impl App {
                 };
 
                 let mut display_symbols: Vec<_> = section_symbols.to_vec();
-                display_symbols.sort_by(|a, b| b.size.cmp(&a.size)); // Sort by size descending
+                display_symbols.sort_by_key(|a| std::cmp::Reverse(a.size)); // Sort by size descending
 
                 for sym in display_symbols.iter().take(max_symbols) {
                     let is_selected = selected_symbol_name == Some(sym.name.as_str());
